@@ -1,0 +1,19 @@
+# Playwright
+node_modules/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Robot Framework
+output.xml
+log.html
+report.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# VS Code
+.vscode/
