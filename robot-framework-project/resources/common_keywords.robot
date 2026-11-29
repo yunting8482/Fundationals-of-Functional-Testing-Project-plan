@@ -30,3 +30,16 @@ Verify Invalid Login Error
 # And logs the error message
     ${error_message}=       Get Text    css=.error-message-container
     Log     ${error_message}
+
+Login To Swag Labs
+    Open Login Page
+    Enter Username
+    Enter Password
+    Click Login Button
+
+Click Add To Cart
+    Click    id=add-to-cart-sauce-labs-backpack
+
+Verify Product Added To Cart
+    Get Text    id=remove-sauce-labs-backpack    ==    Remove
+    Get Text    css=.shopping_cart_badge    ==    1
