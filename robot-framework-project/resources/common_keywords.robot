@@ -19,3 +19,14 @@ Enter Password
 
 Click Login Button
     Click           id=login-button
+
+Enter Invalid Username
+    Fill Text       id=user-name    ${INVALID_USER}
+
+Enter Invalid Password
+    Fill Text       id=password     ${INVALID_PASSWORD}
+
+Verify Invalid Login Error
+# And logs the error message
+    ${error_message}=       Get Text    css=.error-message-container
+    Log     ${error_message}
