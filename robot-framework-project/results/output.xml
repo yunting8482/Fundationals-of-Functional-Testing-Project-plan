@@ -1,276 +1,120 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.14.7 on win32)" generated="2026-11-29T21:50:01.252611" rpa="false" schemaversion="5">
-<suite id="s1" name="Login" source="C:\Users\Linea\Desktop\FunctionalTesting\Fundationals-of-Functional-Testing-Project-plan\robot-framework-project\tests\login.robot">
-<test id="s1-t1" name="TC-01 Successful Login" line="9">
-<kw name="Open Login Page" owner="common_keywords" type="SETUP">
+<robot generator="Robot 7.5.1 (Python 3.14.7 on win32)" generated="2026-11-29T22:13:50.020148" rpa="false" schemaversion="5">
+<suite id="s1" name="Productpage" source="C:\Users\Linea\Desktop\FunctionalTesting\Fundationals-of-Functional-Testing-Project-plan\robot-framework-project\tests\productpage.robot">
+<test id="s1-t1" name="TC-10 Add Product to Cart" line="9">
+<kw name="Login To Swag Labs" owner="common_keywords" type="SETUP">
+<kw name="Open Login Page" owner="common_keywords">
 <kw name="New Browser" owner="Browser">
-<msg time="2026-11-29T21:50:01.967154" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\Linea\\Desktop\\FunctionalTesting\\Fundationals-of-Functional-Testing-Project-plan\\robot-framework-project\\results\\browser\\traces\\temp\\0e0db764-6d30-4369-be37-fab558b74984"}</msg>
-<msg time="2026-11-29T21:50:02.916225" level="INFO">Starting Browser process C:\Users\Linea\Desktop\FunctionalTesting\Fundationals-of-Functional-Testing-Project-plan\.venv\Lib\site-packages\Browser\wrapper\index.js using at 127.0.0.1:58097</msg>
-<msg time="2026-11-29T21:50:07.933419" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\Linea\\Desktop\\FunctionalTesting\\Fundationals-of-Functional-Testing-Project-plan\\robot-framework-project\\results\\browser\\traces\\temp\\0e0db764-6d30-4369-be37-fab558b74984"}</msg>
+<msg time="2026-11-29T22:13:50.444585" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\Linea\\Desktop\\FunctionalTesting\\Fundationals-of-Functional-Testing-Project-plan\\robot-framework-project\\results\\browser\\traces\\temp\\01484c3e-5f5e-43ea-9f42-6358fcde297b"}</msg>
+<msg time="2026-11-29T22:13:50.473856" level="INFO">Starting Browser process C:\Users\Linea\Desktop\FunctionalTesting\Fundationals-of-Functional-Testing-Project-plan\.venv\Lib\site-packages\Browser\wrapper\index.js using at 127.0.0.1:60068</msg>
+<msg time="2026-11-29T22:13:51.247085" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\Linea\\Desktop\\FunctionalTesting\\Fundationals-of-Functional-Testing-Project-plan\\robot-framework-project\\results\\browser\\traces\\temp\\01484c3e-5f5e-43ea-9f42-6358fcde297b"}</msg>
 <arg>chromium</arg>
 <arg>headless=False</arg>
 <tag>BrowserControl</tag>
 <tag>Setter</tag>
 <doc>Create a new playwright Browser with specified options.</doc>
-<status status="PASS" start="2026-11-29T21:50:01.965778" elapsed="5.967929"/>
+<status status="PASS" start="2026-11-29T22:13:50.442985" elapsed="0.804490"/>
 </kw>
 <kw name="New Page" owner="Browser">
-<msg time="2026-11-29T21:50:09.015522" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
-<msg time="2026-11-29T21:50:09.015605" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<msg time="2026-11-29T22:13:52.202671" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<msg time="2026-11-29T22:13:52.202745" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
 <arg>${BASE_URL}</arg>
 <tag>BrowserControl</tag>
 <tag>Setter</tag>
 <doc>Open a new Page.</doc>
-<status status="PASS" start="2026-11-29T21:50:07.934074" elapsed="1.081702"/>
+<status status="PASS" start="2026-11-29T22:13:51.247942" elapsed="0.954959"/>
 </kw>
-<status status="PASS" start="2026-11-29T21:50:01.964858" elapsed="7.051112"/>
+<status status="PASS" start="2026-11-29T22:13:50.442210" elapsed="1.760828"/>
 </kw>
 <kw name="Enter Username" owner="common_keywords">
 <kw name="Fill Text" owner="Browser">
-<msg time="2026-11-29T21:50:09.019126" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<msg time="2026-11-29T22:13:52.205020" level="INFO">Fills the text 'standard_user' in the given field.</msg>
 <arg>id=user-name</arg>
 <arg>${USERNAME}</arg>
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:09.017053" elapsed="0.067100"/>
+<status status="PASS" start="2026-11-29T22:13:52.203666" elapsed="0.060795"/>
 </kw>
-<status status="PASS" start="2026-11-29T21:50:09.016459" elapsed="0.067848"/>
+<status status="PASS" start="2026-11-29T22:13:52.203210" elapsed="0.061438"/>
 </kw>
 <kw name="Enter Password" owner="common_keywords">
 <kw name="Fill Text" owner="Browser">
-<msg time="2026-11-29T21:50:09.087215" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<msg time="2026-11-29T22:13:52.266409" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
 <arg>id=password</arg>
 <arg>${PASSWORD}</arg>
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:09.085298" elapsed="0.012205"/>
+<status status="PASS" start="2026-11-29T22:13:52.265286" elapsed="0.011400"/>
 </kw>
-<status status="PASS" start="2026-11-29T21:50:09.084685" elapsed="0.012956"/>
+<status status="PASS" start="2026-11-29T22:13:52.264843" elapsed="0.011970"/>
 </kw>
 <kw name="Click Login Button" owner="common_keywords">
 <kw name="Click" owner="Browser">
-<msg time="2026-11-29T21:50:09.100023" level="INFO">Clicks the element 'id=login-button'.</msg>
+<msg time="2026-11-29T22:13:52.278472" level="INFO">Clicks the element 'id=login-button'.</msg>
 <arg>id=login-button</arg>
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Simulates mouse click on the element found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:09.098441" elapsed="0.049701"/>
+<status status="PASS" start="2026-11-29T22:13:52.277410" elapsed="0.039529"/>
 </kw>
-<status status="PASS" start="2026-11-29T21:50:09.097934" elapsed="0.050346"/>
+<status status="PASS" start="2026-11-29T22:13:52.276982" elapsed="0.040088"/>
 </kw>
-<msg time="2026-11-29T21:50:09.193164" level="INFO">Switching context to context=59b8749f-a5f3-4442-9dab-6888627f439e in CURRENT</msg>
-<msg time="2026-11-29T21:50:09.198250" level="INFO">Successfully changed active context: context=59b8749f-a5f3-4442-9dab-6888627f439e</msg>
-<msg time="2026-11-29T21:50:09.216629" level="INFO">Successfully closed Context</msg>
-<doc>Verify that a user can successfully log in.</doc>
-<status status="PASS" start="2026-11-29T21:50:01.964066" elapsed="7.184586"/>
+<status status="PASS" start="2026-11-29T22:13:50.441585" elapsed="1.875550"/>
+</kw>
+<kw name="Click Add To Cart" owner="common_keywords">
+<kw name="Click" owner="Browser">
+<msg time="2026-11-29T22:13:52.319137" level="INFO">Clicks the element 'id=add-to-cart-sauce-labs-backpack'.</msg>
+<arg>id=add-to-cart-sauce-labs-backpack</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-29T22:13:52.318040" elapsed="0.288186"/>
+</kw>
+<status status="PASS" start="2026-11-29T22:13:52.317456" elapsed="0.288893"/>
+</kw>
+<kw name="Verify Product Added To Cart" owner="common_keywords">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-29T22:13:52.648422" level="INFO">Text: ['Remove']</msg>
+<arg>id=remove-sauce-labs-backpack</arg>
+<arg>==</arg>
+<arg>Remove</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-29T22:13:52.607082" elapsed="0.041482"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-29T22:13:52.660203" level="INFO">Text: ['1']</msg>
+<arg>css=.shopping_cart_badge</arg>
+<arg>==</arg>
+<arg>1</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-29T22:13:52.648797" elapsed="0.011515"/>
+</kw>
+<status status="PASS" start="2026-11-29T22:13:52.606619" elapsed="0.053800"/>
+</kw>
+<msg time="2026-11-29T22:13:52.669036" level="INFO">Switching context to context=ff031b1f-7b58-43c0-a365-85a73773de1a in CURRENT</msg>
+<msg time="2026-11-29T22:13:52.673300" level="INFO">Successfully changed active context: context=ff031b1f-7b58-43c0-a365-85a73773de1a</msg>
+<msg time="2026-11-29T22:13:52.685711" level="INFO">Successfully closed Context</msg>
+<doc>Verify that a product can be added to the shopping cart.</doc>
+<status status="PASS" start="2026-11-29T22:13:50.440701" elapsed="2.219931"/>
 </test>
-<test id="s1-t2" name="TC-04 Invalid Login" line="16">
-<kw name="Open Login Page" owner="common_keywords" type="SETUP">
-<kw name="New Browser" owner="Browser">
-<msg time="2026-11-29T21:50:09.257943" level="INFO">Switching browser to browser=c47cbd27-0139-4c3c-8e6a-f88e713348f2</msg>
-<msg time="2026-11-29T21:50:09.261460" level="INFO">Successfully changed active browser: browser=c47cbd27-0139-4c3c-8e6a-f88e713348f2</msg>
-<msg time="2026-11-29T21:50:09.261680" level="INFO">Reusing existing browser with id: browser=c47cbd27-0139-4c3c-8e6a-f88e713348f2</msg>
-<arg>chromium</arg>
-<arg>headless=False</arg>
-<tag>BrowserControl</tag>
-<tag>Setter</tag>
-<doc>Create a new playwright Browser with specified options.</doc>
-<status status="PASS" start="2026-11-29T21:50:09.251099" elapsed="0.010761"/>
-</kw>
-<kw name="New Page" owner="Browser">
-<msg time="2026-11-29T21:50:10.226182" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
-<msg time="2026-11-29T21:50:10.226254" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
-<arg>${BASE_URL}</arg>
-<tag>BrowserControl</tag>
-<tag>Setter</tag>
-<doc>Open a new Page.</doc>
-<status status="PASS" start="2026-11-29T21:50:09.262451" elapsed="0.963951"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:09.245212" elapsed="0.981305"/>
-</kw>
-<kw name="Enter Invalid Username" owner="common_keywords">
-<kw name="Fill Text" owner="Browser">
-<msg time="2026-11-29T21:50:10.229318" level="INFO">Fills the text 'random_user' in the given field.</msg>
-<arg>id=user-name</arg>
-<arg>${INVALID_USER}</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.227488" elapsed="0.053437"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.226903" elapsed="0.054268"/>
-</kw>
-<kw name="Enter Password" owner="common_keywords">
-<kw name="Fill Text" owner="Browser">
-<msg time="2026-11-29T21:50:10.283970" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
-<arg>id=password</arg>
-<arg>${PASSWORD}</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.282336" elapsed="0.010233"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.281609" elapsed="0.011085"/>
-</kw>
-<kw name="Click Login Button" owner="common_keywords">
-<kw name="Click" owner="Browser">
-<msg time="2026-11-29T21:50:10.295130" level="INFO">Clicks the element 'id=login-button'.</msg>
-<arg>id=login-button</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Simulates mouse click on the element found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.293838" elapsed="0.031708"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.293068" elapsed="0.032618"/>
-</kw>
-<kw name="Verify Invalid Login Error" owner="common_keywords">
-<kw name="Get Text" owner="Browser">
-<msg time="2026-11-29T21:50:10.354454" level="INFO">Text: ['Epic sadface: Username and password do not match any user in this service']</msg>
-<msg time="2026-11-29T21:50:10.354611" level="INFO">${error_message} = Epic sadface: Username and password do not match any user in this service</msg>
-<var>${error_message}</var>
-<arg>css=.error-message-container</arg>
-<tag>Assertion</tag>
-<tag>Getter</tag>
-<tag>PageContent</tag>
-<doc>Returns text attribute of the element found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.326485" elapsed="0.028158"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2026-11-29T21:50:10.355680" level="INFO">Epic sadface: Username and password do not match any user in this service</msg>
-<arg>${error_message}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.354889" elapsed="0.000859"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.326017" elapsed="0.029826"/>
-</kw>
-<kw name="Enter Username" owner="common_keywords">
-<kw name="Fill Text" owner="Browser">
-<msg time="2026-11-29T21:50:10.358406" level="INFO">Fills the text 'standard_user' in the given field.</msg>
-<arg>id=user-name</arg>
-<arg>${USERNAME}</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.356845" elapsed="0.013117"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.356196" elapsed="0.014109"/>
-</kw>
-<kw name="Enter Invalid Password" owner="common_keywords">
-<kw name="Fill Text" owner="Browser">
-<msg time="2026-11-29T21:50:10.373034" level="INFO">Fills the text 'abcd' in the given field.</msg>
-<arg>id=password</arg>
-<arg>${INVALID_PASSWORD}</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.371379" elapsed="0.011481"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.370744" elapsed="0.012247"/>
-</kw>
-<kw name="Click Login Button" owner="common_keywords">
-<kw name="Click" owner="Browser">
-<msg time="2026-11-29T21:50:10.385567" level="INFO">Clicks the element 'id=login-button'.</msg>
-<arg>id=login-button</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Simulates mouse click on the element found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.384219" elapsed="0.020756"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.383406" elapsed="0.021716"/>
-</kw>
-<kw name="Verify Invalid Login Error" owner="common_keywords">
-<kw name="Get Text" owner="Browser">
-<msg time="2026-11-29T21:50:10.416172" level="INFO">Text: ['Epic sadface: Username and password do not match any user in this service']</msg>
-<msg time="2026-11-29T21:50:10.416326" level="INFO">${error_message} = Epic sadface: Username and password do not match any user in this service</msg>
-<var>${error_message}</var>
-<arg>css=.error-message-container</arg>
-<tag>Assertion</tag>
-<tag>Getter</tag>
-<tag>PageContent</tag>
-<doc>Returns text attribute of the element found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.406216" elapsed="0.010141"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2026-11-29T21:50:10.417041" level="INFO">Epic sadface: Username and password do not match any user in this service</msg>
-<arg>${error_message}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.416580" elapsed="0.000511"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.405518" elapsed="0.011646"/>
-</kw>
-<kw name="Enter Invalid Username" owner="common_keywords">
-<kw name="Fill Text" owner="Browser">
-<msg time="2026-11-29T21:50:10.419372" level="INFO">Fills the text 'random_user' in the given field.</msg>
-<arg>id=user-name</arg>
-<arg>${INVALID_USER}</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.417927" elapsed="0.010666"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.417488" elapsed="0.011232"/>
-</kw>
-<kw name="Enter Invalid Password" owner="common_keywords">
-<kw name="Fill Text" owner="Browser">
-<msg time="2026-11-29T21:50:10.430761" level="INFO">Fills the text 'abcd' in the given field.</msg>
-<arg>id=password</arg>
-<arg>${INVALID_PASSWORD}</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.429585" elapsed="0.010232"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.429028" elapsed="0.011029"/>
-</kw>
-<kw name="Click Login Button" owner="common_keywords">
-<kw name="Click" owner="Browser">
-<msg time="2026-11-29T21:50:10.442757" level="INFO">Clicks the element 'id=login-button'.</msg>
-<arg>id=login-button</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Simulates mouse click on the element found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.441267" elapsed="0.020041"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.440606" elapsed="0.020831"/>
-</kw>
-<kw name="Verify Invalid Login Error" owner="common_keywords">
-<kw name="Get Text" owner="Browser">
-<msg time="2026-11-29T21:50:10.473998" level="INFO">Text: ['Epic sadface: Username and password do not match any user in this service']</msg>
-<msg time="2026-11-29T21:50:10.474178" level="INFO">${error_message} = Epic sadface: Username and password do not match any user in this service</msg>
-<var>${error_message}</var>
-<arg>css=.error-message-container</arg>
-<tag>Assertion</tag>
-<tag>Getter</tag>
-<tag>PageContent</tag>
-<doc>Returns text attribute of the element found by ``selector``.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.462301" elapsed="0.011911"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2026-11-29T21:50:10.474981" level="INFO">Epic sadface: Username and password do not match any user in this service</msg>
-<arg>${error_message}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2026-11-29T21:50:10.474475" elapsed="0.000562"/>
-</kw>
-<status status="PASS" start="2026-11-29T21:50:10.461770" elapsed="0.013348"/>
-</kw>
-<msg time="2026-11-29T21:50:10.484907" level="INFO">Switching context to context=1a61c9d5-8d70-477b-8302-4b8c06a8e93e in CURRENT</msg>
-<msg time="2026-11-29T21:50:10.490390" level="INFO">Successfully changed active context: context=1a61c9d5-8d70-477b-8302-4b8c06a8e93e</msg>
-<msg time="2026-11-29T21:50:10.500954" level="INFO">Successfully closed Context</msg>
-<doc>Verify that invalid credentials are rejected and appropriate error messages are displayed.</doc>
-<status status="PASS" start="2026-11-29T21:50:09.228794" elapsed="1.246553"/>
-</test>
-<status status="PASS" start="2026-11-29T21:50:01.254559" elapsed="9.248157"/>
+<status status="PASS" start="2026-11-29T22:13:50.021834" elapsed="2.666648"/>
 </suite>
 <statistics>
 <total>
-<stat pass="2" fail="0" skip="0">All Tests</stat>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
 </total>
 <tag>
 </tag>
 <suite>
-<stat name="Login" id="s1" pass="2" fail="0" skip="0">Login</stat>
+<stat name="Productpage" id="s1" pass="1" fail="0" skip="0">Productpage</stat>
 </suite>
 </statistics>
 <errors>

@@ -18,6 +18,6 @@ TC-10 Add a product to the cart
 ## Test Strategy  
 Functional testing verifies that the application's main features work correctly.  
 Positive testing verifies valid input (TC-01 and TC-10).  
-Negative tseting verifies how the application handles invalid input (TC-04).  
+Negative testing verifies how the application handles invalid input (TC-04).  
 Automated testing is used for repeatable workflows.  
 
