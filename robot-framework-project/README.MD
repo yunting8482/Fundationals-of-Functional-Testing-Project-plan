@@ -13,8 +13,8 @@
 
 | Member name |	Responsibility |
 |---|---|
-| Yun-Ting | Playwright automation + README, test run Taru's work |
-| Taru | Robot Framework automation + README, test run Yun-Ting's work |
+| Yun-Ting | Playwright implementation and review of Robot Framework tests |
+| Taru | 	Robot Framework implementation and review of Playwright tests |
 
 ### Contribution Tracking
 
@@ -73,9 +73,10 @@ Do not share GitHub passwords or personal access tokens.
 | Scenario | Username | Password | Expected result |
 |---|---|---|---|
 | Standard user | `standard_user` | `secret_sauce` | Login succeeds |
-| Invalid username | `random_user` |	`secret_sauce` | Error is displayed |
-| Invalid password | `standard_user` | `abcd` | Error is displayed |
-|Invalid username and password |	`random_user` | abcd | Error is displayed |
+| Invalid username | `random_user` |	`secret_sauce` | Valid error is displayed |
+| Invalid password | `standard_user` | `abcd` | Valid error is displayed |
+| Invalid username and password |	`random_user` | abcd | Valid error is displayed |
+| Locked-out username and password |	`locked_out_user` | `secret_sauce` | Valid error is displayed |
 
 Shopping cart test data:
 - Product: Sauce Labs Backpack
@@ -244,6 +245,7 @@ The results folder is reused when tests are executed again. Previous results may
 | Test ID | Test scenario | Type | Expected result |
 |---|---|---|---|
 | TC-01	| Successful login | Positive | Products page is displayed |
+| TC-03 – Locked-out User Cannot Log In | Negative | Appropriate error message is displayed |
 | TC-04a | Invalid Login With Invalid Username | Negative | Appropriate error message is displayed |
 | TC-04b | Invalid Login With Invalid Password | Negative | Appropriate error message is displayed |
 | TC-04c | Invalid Login With Invalid Username And Invalid Password | Negative | Appropriate error message is displayed |
@@ -264,8 +266,10 @@ Contains reusable actions such as:
 - Enter Password  
 - Enter Invalid Username  
 - Enter Invalid Password  
+- Enter Locked-Out Username  
 - Click Login Button  
 - Verify Invalid Login Error 
+- Verify Locked-Out Error
 - Login To Swag Labs  
 - Click Add To Cart  
 - Verify Product Added To Cart  
@@ -278,7 +282,8 @@ Contains shared variables such as:
 - ${USERNAME}  
 - ${PASSWORD}  
 - ${INVALID_USER}  
-- ${INVALID_PASSWORD}  
+- ${INVALID_PASSWORD}
+- ${LOCKED_OUT_USER}  
 
 Test cases use these keywords and variables to perform browser interactions and verify that the actual results match the expected results.
 

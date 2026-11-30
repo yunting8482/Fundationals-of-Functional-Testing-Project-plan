@@ -26,8 +26,14 @@ Enter Invalid Username
 Enter Invalid Password
     Fill Text       id=password     ${INVALID_PASSWORD}
 
+Enter Locked-Out Username
+    Fill Text       id=user-name    ${LOCKED_OUT_USER}
+
 Verify Invalid Login Error
     Get Text    css=.error-message-container    ==    Epic sadface: Username and password do not match any user in this service
+
+Verify Locked-Out Error
+    Get Text        css=.error-message-container        ==      Epic sadface: Sorry, this user has been locked out.
 
 Login To Swag Labs
     Open Login Page
@@ -37,6 +43,8 @@ Login To Swag Labs
 
 Verify Successful Login
     Get Text    css=.title    ==    Products
+    ${product_count}=    Get Element Count    css=.inventory_item
+    Should Be Equal As Integers    ${product_count}    6
 
 Click Add To Cart
     Click    id=add-to-cart-sauce-labs-backpack
