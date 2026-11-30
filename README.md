@@ -31,7 +31,7 @@ The repository contains two separate automation projects.
 
 ### 2.1 TypeScript + Playwright Test
 
-**Folder:** Playwrigth-project-updated/
+**Folder:** Playwright-project-updated/
 
 - Framework: Playwright Test
 - Programming language: TypeScript
@@ -48,6 +48,7 @@ The documented test coverage includes:
 - Login with empty fields.
 - Product catalogue verification.
 - Product sorting.
+- Adding products to the cart.
 - Successful checkout.
 - Checkout validation.
 
@@ -75,7 +76,7 @@ The Robot Framework project uses reusable keywords and shared variables to organ
 - Checkout validation with missing information.
 - Successful checkout.
 
-All nine implemented test cases or scenario variations have passed during development.
+During development, all nine implemented test cases or scenario variations passed.
 
 For installation, execution instructions and detailed test documentation, see Robot Framework README.
 
@@ -103,7 +104,9 @@ The Robot Framework implementation currently covers:
 | TC-16 | Complete checkout |
 | TC-18 | Verify product listing |
 
-The Playwright project documents additional scenarios involving login, product sorting and checkout.
+TC-04 is expanded into three automated variations (TC-04a, TC-04b and TC-04c) in the Robot Framework implementation. The Playwright implementation documents the incorrect-credentials scenario as one test case.
+
+The Playwright project documents additional scenarios involving product sorting.
 
 Both automation projects are intended to support the same overall Test Plan, although their implemented test coverage may differ.
 

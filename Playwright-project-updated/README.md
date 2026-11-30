@@ -106,7 +106,7 @@ saucedemo-playwright-project/
 ├── tests/
 │   ├── login.spec.ts
 │   ├── search.spec.ts
-│   └── checkout.spec.ts
+│   ├── checkout.spec.ts
 │   └── cart.spec.ts
 ├── pages/
 │   ├── LoginPage.ts
@@ -184,7 +184,6 @@ npm run report
 | SEARCH-01 | TC-18 | Display product catalogue | Positive | Six products are displayed |
 | SEARCH-02 | Additional | Sort products A to Z | Positive | Product names are ascending |
 | SEARCH-03 | Additional | Sort products by price low to high | Positive | Prices are ascending |
-| CART-01 | TC-10 | Add product to shopping cart | Positive | Item is added to the shopping cart, cart badge displays 1 |
 | CHECKOUT-01 | TC-16 | Complete purchase | Positive | Order confirmation is displayed |
 | CHECKOUT-02 | TC-14 | Continue with missing first name | Negative | Required-field error is displayed |
 
