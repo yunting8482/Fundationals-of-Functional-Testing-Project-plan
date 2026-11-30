@@ -107,6 +107,7 @@ saucedemo-playwright-project/
 │   ├── login.spec.ts
 │   ├── search.spec.ts
 │   └── checkout.spec.ts
+│   └── cart.spec.ts
 ├── pages/
 │   ├── LoginPage.ts
 │   ├── SearchPage.ts
@@ -179,10 +180,12 @@ npm run report
 | LOGIN-02 | TC-03 | Login with locked-out user | Negative | Locked-out error is displayed |
 | LOGIN-03 | TC-04 | Login with incorrect credentials | Negative | Login error is displayed |
 | LOGIN-04 | TC-05 | Login with empty fields | Negative | Username-required error is displayed |
+| CART-01 | TC-10 | Add product to shopping cart | Positive | Item is added to the shopping cart, and the cart badge displays 1 |
 | SEARCH-01 | TC-18 | Display product catalogue | Positive | Six products are displayed |
 | SEARCH-02 | Additional | Sort products A to Z | Positive | Product names are ascending |
 | SEARCH-03 | Additional | Sort products by price low to high | Positive | Prices are ascending |
-| CHECKOUT-01 | TC-10, TC-16 | Complete purchase | Positive | Order confirmation is displayed |
+| CART-01 | TC-10 | Add product to shopping cart | Positive | Item is added to the shopping cart, cart badge displays 1 |
+| CHECKOUT-01 | TC-16 | Complete purchase | Positive | Order confirmation is displayed |
 | CHECKOUT-02 | TC-14 | Continue with missing first name | Negative | Required-field error is displayed |
 
 ## 8. Page Object Model
