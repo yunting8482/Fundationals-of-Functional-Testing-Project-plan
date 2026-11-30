@@ -205,7 +205,7 @@ The collaboration process includes:
 
 For more detailed information, refer to the README files in each project:
 
-- Robot Framework Project Documentation
-- Playwright Project Documentation
+- [Robot Framework Project Documentation](robot-framework-project/README.md)
+- [Playwright Project Documentation](Playwrigth-project-updated/README.md)
 
 This repository is developed as part of the Fundamentals of Functional Testing course at Laurea University of Applied Sciences.
