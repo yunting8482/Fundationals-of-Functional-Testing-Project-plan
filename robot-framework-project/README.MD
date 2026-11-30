@@ -12,9 +12,9 @@
 ## 2. Group Information
 
 | Member name |	Responsibility |
-|---|---|---|---|
-| Yun-Ting | Playwright automation + README |
-| Taru | Robot Framework automation + README |
+|---|---|
+| Yun-Ting | Playwright automation + README, test run Taru's work |
+| Taru | Robot Framework automation + README, test run Yun-Ting's work |
 
 ### Contribution Tracking
 
