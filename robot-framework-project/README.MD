@@ -73,7 +73,7 @@ Do not share GitHub passwords or personal access tokens.
 - Browser automation: Browser Library (Playwright)
 - Browser: Chromium
 - Execution environment: Local computer / VS Code
-- Programming language: Robot Framework
+- Programming language: Python / Robot Framework
 
 ### 3.5 Test data
 
@@ -113,10 +113,10 @@ These are public demo test credentials and sample test values, not real personal
 ```text
 Fundationals-of-Functional-Testing-Project/
 │
-├── Playwright project/
+├── Playwright-project-updated/
 │   └── ...
 │
-├── robotframework-project/
+├── robot-framework-project/
 │   ├── tests/
 │   │   ├── login.robot
 │   │   └── productpage.robot
@@ -136,7 +136,7 @@ Fundationals-of-Functional-Testing-Project/
 ```
 
 File descriptions:
-- **tests/login.robot:** Contains login test cases, including succesful login and invalid credential scenarios.
+- **tests/login.robot:** Contains login test cases, including successful login and invalid credential scenarios.
 - **tests/productpage.robot:** Contains product and shopping cart test cases.
 - **resources/common_keywords.robot:** Contains reusable browser actions and verification keywords.
 - **resources/variables.robot:** Contains shared variables, including URL and test credentials.
@@ -172,10 +172,10 @@ git clone https://github.com/yunting8482/Fundationals-of-Functional-Testing-Proj
 Navigate to the Robot Framework project folder:
 
 ```bash
-cd Fundationals-of-Functional-Testing-Project/robotframework-project
+cd Fundationals-of-Functional-Testing-Project/robot-framework-project
 ```
 
-Alternatively, download the repository as a ZIP file from GitHub, extract it and open the robotframework-project folder in Visual Studio Code.
+Alternatively, download the repository as a ZIP file from GitHub, extract it and open the robot-framework-project folder in Visual Studio Code.
 
 ### 5.3 Create a Python virtual environment
 
@@ -194,6 +194,11 @@ python -m venv .venv
 python3 -m venv .venv
 source .venv/bin/activate
 ```
+### 5.4 Install project dependencies
+
+```bash
+pip install -r requirements.txt
+```
 
 ### 5.5 Initialise Browser Library
 
@@ -209,7 +214,7 @@ Chromium is used to execute the automated tests.
 
 ## 6. Execute the Test Suite
 
-Make sure you are inside the robotframework-project folder and that the Python virtual environment is activated before running the tests.
+Make sure you are inside the robot-framework-project folder and that the Python virtual environment is activated before running the tests.
 
 Run all tests:
 
@@ -252,14 +257,14 @@ The results folder is reused when tests are executed again. Previous results may
 | Test ID | Test scenario | Type | Expected result |
 |---|---|---|---|
 | TC-01	| Successful login | Positive | Products page is displayed |
-| TC-03 – Locked-out User Cannot Log In | Negative | Appropriate error message is displayed |
+| TC-03 | Locked-out User Cannot Log In | Negative | Appropriate error message is displayed |
 | TC-04a | Invalid Login With Invalid Username | Negative | Appropriate error message is displayed |
 | TC-04b | Invalid Login With Invalid Password | Negative | Appropriate error message is displayed |
 | TC-04c | Invalid Login With Invalid Username And Invalid Password | Negative | Appropriate error message is displayed |
 | TC-10 | Add product to cart | Positive | Button changes to Remove and cart badge displays 1 |
 | TC-14 | Checkout with Missing Information | Negative | Appropriate error message is displayed |
 | TC-16 | Complete Checkout | Positive | Appropriate confirmation message is displayed |
-| TC-18 Verify Product Listing | Positive | Exactly six product elements are displayed |
+| TC-18 | Verify Product Listing | Positive | Exactly six product elements are displayed |
 
 The test IDs correspond to the original project test plan.
 

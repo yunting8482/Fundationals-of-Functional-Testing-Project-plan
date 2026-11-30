@@ -97,7 +97,7 @@ The Robot Framework implementation currently covers:
 |---|---|
 | TC-01 | Successful login |
 | TC-03 |	Locked-out user cannot log in |
-| TC-04a–c |	Invalid login variations 
+| TC-04a–c |	Invalid login variations |
 | TC-10	| Add product to cart |
 | TC-14 | Checkout with missing information |
 | TC-16 | Complete checkout |
@@ -134,7 +134,7 @@ The project focuses on functional end-to-end testing.
 
 ## 5. Repository Structure
 
-``text
+```text
 Fundationals-of-Functional-Testing-Project-plan/
 │
 ├── robot-framework-project/
@@ -144,7 +144,7 @@ Fundationals-of-Functional-Testing-Project-plan/
 │   ├── requirements.txt
 │   └── README.md
 │
-├── Playwrigth-project-updated/
+├── Playwright-project-updated/
 │   ├── tests/
 │   ├── pages/
 │   ├── test-data/
@@ -154,7 +154,7 @@ Fundationals-of-Functional-Testing-Project-plan/
 │
 ├── .gitignore
 └── README.md
-``
+```
 
 Each automation project has its own dependencies, configuration and execution instructions.
 

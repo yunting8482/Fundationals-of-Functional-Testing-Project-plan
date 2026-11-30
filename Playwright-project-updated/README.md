@@ -173,12 +173,12 @@ npm run report
 
 ## 7. Test case summary
 
-| Test ID | Origianl Test ID  | Test scenario | Type | Expected result |
+| Test ID | Original Test ID  | Test scenario | Type | Expected result |
 |---|---|---|---|---|
 | LOGIN-01 | TC-01 | Login with standard user | Positive | Products page is displayed |
 | LOGIN-02 | TC-03 | Login with locked-out user | Negative | Locked-out error is displayed |
 | LOGIN-03 | TC-04 | Login with incorrect credentials | Negative | Login error is displayed |
-| LOGIN-04 | TC-05 | Login with empty fields / TC-05 | Negative | Username-required error is displayed |
+| LOGIN-04 | TC-05 | Login with empty fields | Negative | Username-required error is displayed |
 | SEARCH-01 | TC-18 | Display product catalogue | Positive | Six products are displayed |
 | SEARCH-02 | Additional | Sort products A to Z | Positive | Product names are ascending |
 | SEARCH-03 | Additional | Sort products by price low to high | Positive | Prices are ascending |
@@ -196,4 +196,3 @@ npm run report
 - SauceDemo is a demo website. The checkout flow does not represent a real payment.
 - The `search.spec.ts` file tests product discovery through sorting because the site does not provide a text-search field.
 - Test results can change if the demo website changes. Review locators and expected text if a test fails.
-- This project is a starter template. The group should review the requirements, run the tests, and record actual results before submitting.
