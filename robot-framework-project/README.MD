@@ -253,25 +253,25 @@ common_keywords.robot
 
 Contains reusable actions such as:
 
-Open Login Page
-Enter Username
-Enter Password
-Enter Invalid Username
-Enter Invalid Password
-Click Login Button
-Verify Invalid Login Error
-Login To Swag Labs
-Click Add To Cart
-Verify Product Added To Cart
-variables.robot
+Open Login Page  
+Enter Username  
+Enter Password  
+Enter Invalid Username  
+Enter Invalid Password  
+Click Login Button  
+Verify Invalid Login Error 
+Login To Swag Labs  
+Click Add To Cart  
+Verify Product Added To Cart  
+variables.robot  
 
 Contains shared variables such as:
 
-${BASE_URL}
-${USERNAME}
-${PASSWORD}
-${INVALID_USER}
-${INVALID_PASSWORD}
+${BASE_URL}  
+${USERNAME}  
+${PASSWORD}  
+${INVALID_USER}  
+${INVALID_PASSWORD}  
 Test cases call these keywords to perform actions and verify expected results.
 
 ## 9. Notes and Limitations
