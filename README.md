@@ -212,3 +212,7 @@ For more detailed information, refer to the README files in each project:
 - [Playwright Project Documentation](Playwright-project-updated/README.md)
 
 This repository is developed as part of the Fundamentals of Functional Testing course at Laurea University of Applied Sciences.
+
+## 10. Use of AI Tools
+
+ChatGPT (OpenAI) was used as a supplementary tool during the project for debugging assistance, troubleshooting, understanding technical issues, and improving documentation. All suggested changes were reviewed and evaluated by the project team.
