@@ -1,7 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-// SauceDemo does not provide a text-search box.
-// This page object represents finding products in the catalogue using sorting.
 export class SearchPage {
   readonly page: Page;
   readonly pageTitle: Locator;
@@ -10,9 +8,14 @@ export class SearchPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.pageTitle = page.getByTestId('title');
-    this.sortDropdown = page.getByTestId('product-sort-container');
-    this.productNames = page.getByTestId('inventory-item-name');
+
+    this.pageTitle = page.locator('.title');
+
+    this.sortDropdown =
+      page.locator('.product_sort_container');
+
+    this.productNames =
+      page.locator('.inventory_item_name');
   }
 
   async expectInventoryPage() {
