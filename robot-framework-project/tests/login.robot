@@ -3,6 +3,7 @@ Resource        ../resources/common_keywords.robot
 Resource        ../resources/variables.robot
 
 Test Setup     Open Login Page
+Test Teardown       Close Browser
 
 *** Test Cases ***
 
@@ -11,8 +12,9 @@ TC-01 Successful Login
     Enter Username
     Enter Password
     Click Login Button
+    Verify Successful Login
 
-TC-04 Invalid Login
+TC-04a Invalid Login With Invalid Username
     [Documentation]     Verify that invalid credentials are rejected and appropriate error messages are displayed.
     # Scenario 1: Invalid username + valid password
     Enter Invalid Username
@@ -20,12 +22,14 @@ TC-04 Invalid Login
     Click Login Button
     Verify Invalid Login Error
 
+TC-04b Invalid Login With Invalid Password
     # Scenario 2: Valid username + invalid password
     Enter Username
     Enter Invalid Password
     Click Login Button
     Verify Invalid Login Error
 
+TC-04c Invalid Login With Invalid Username And Invalid Password
     # Scenario 3: Invalid username + invalid password (this is extra)
     Enter Invalid Username
     Enter Invalid Password

@@ -3,6 +3,7 @@ Resource        ../resources/common_keywords.robot
 Resource        ../resources/variables.robot
 
 Test Setup      Login To Swag Labs
+Test Teardown       Close Browser
 
 *** Test Cases ***
 

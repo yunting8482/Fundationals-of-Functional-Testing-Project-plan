@@ -27,15 +27,16 @@ Enter Invalid Password
     Fill Text       id=password     ${INVALID_PASSWORD}
 
 Verify Invalid Login Error
-# And logs the error message
-    ${error_message}=       Get Text    css=.error-message-container
-    Log     ${error_message}
+    Get Text    css=.error-message-container    ==    Epic sadface: Username and password do not match any user in this service
 
 Login To Swag Labs
     Open Login Page
     Enter Username
     Enter Password
     Click Login Button
+
+Verify Successful Login
+    Get Text    css=.title    ==    Products
 
 Click Add To Cart
     Click    id=add-to-cart-sauce-labs-backpack
