@@ -52,3 +52,42 @@ Click Add To Cart
 Verify Product Added To Cart
     Get Text    id=remove-sauce-labs-backpack    ==    Remove
     Get Text    css=.shopping_cart_badge    ==    1
+
+Verify Product Listing
+    Get Text    css=.title    ==    Products
+    ${product_count}=    Get Element Count    css=.inventory_item
+    Should Be Equal As Integers    ${product_count}    6
+
+Open Shopping Cart
+    Click    css=.shopping_cart_link
+
+Click Checkout
+    Click    id=checkout
+
+Enter Empty Checkout Information
+    Fill Text    id=first-name    ${EMPTY}
+    Fill Text    id=last-name     ${EMPTY}
+    Fill Text    id=postal-code   ${EMPTY}
+
+Click Continue
+    Click    id=continue
+
+Verify First Name Required Error
+    Get Text    css=[data-test="error"]    ==    Error: First Name is required
+
+Enter Checkout Information
+    Fill Text    id=first-name       ${FIRST_NAME}
+    Fill Text    id=last-name        ${LAST_NAME}
+    Fill Text    id=postal-code      ${POSTAL_CODE}
+
+Verify Checkout Overview
+    Get Text    css=.title    ==    Checkout: Overview
+    Get Text    css=.inventory_item_name    ==    Sauce Labs Backpack
+    ${total}=    Get Text    css=.summary_total_label
+    Should Contain    ${total}    Total:
+
+Click Finish
+    Click    id=finish
+
+Verify Order Confirmation
+    Get Text    css=.complete-header    ==    Thank you for your order!

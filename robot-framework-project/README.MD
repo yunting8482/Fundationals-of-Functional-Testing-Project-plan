@@ -5,7 +5,7 @@
 - **Application Under Test:** https://www.saucedemo.com/
 - **Testing tool:** Robot Framework
 - **Browser automation library:** Browser Library (Playwright)
-- **Programming language:** Pythno / Robot Framework
+- **Programming language:** Python / Robot Framework
 - **Browser:** Chromium
 - **Project type:** End-to-end UI testing
 
@@ -32,15 +32,22 @@ Do not share GitHub passwords or personal access tokens.
 ### 3.1 Test Objectives
 
 - Verify that valid users can log in successfully.
-- Verify that invalid credentials are rejected and error messages are displayed.
+- Verify that invalid credentials are rejected and appropriate error messages are displayed.
+- Verify that locked-out users cannot log in.
+- Verify that the product listing displays the expected products.
 - Verify that a product can be added to the shopping cart.
 - Verify that the shopping cart displays the correct product and quantity.
+- Verify that checkout validation prevents users from continuing when required information is missing.
+- Verify that users can complete the checkout process successfully.
 
 ### 3.2 Test Scope
 
 **In scope**
-- Login: valid credentials and invalid credentials.
+- Login: valid credentials, invalid credentials and locked-out users.
+- Product listing: verify that the expected products are displayed.
 - Shopping cart: adding products and verifying cart contents.
+- Checkout: validation of missing information.
+- Checkout: successful completion of the checkout process.
 
 **Out of scope**
 - Real payment processing (the website is a demo).
@@ -97,7 +104,7 @@ These are public demo test credentials and sample test values, not real personal
 
 ### 3.7 Exit criteria
 
-- All planned tests have been executed.
+- All selected test cases have been executed.
 - Test results and any failures have been reviewed.
 - Failed tests have been investigated and documented.
 - The group has reviewed the Robot Framework execution report.
@@ -250,6 +257,9 @@ The results folder is reused when tests are executed again. Previous results may
 | TC-04b | Invalid Login With Invalid Password | Negative | Appropriate error message is displayed |
 | TC-04c | Invalid Login With Invalid Username And Invalid Password | Negative | Appropriate error message is displayed |
 | TC-10 | Add product to cart | Positive | Button changes to Remove and cart badge displays 1 |
+| TC-14 | Checkout with Missing Information | Negative | Appropriate error message is displayed |
+| TC-16 | Complete Checkout | Positive | Appropriate confirmation message is displayed |
+| TC-18 Verify Product Listing | Positive | Exactly six product elements are displayed |
 
 The test IDs correspond to the original project test plan.
 
@@ -273,6 +283,16 @@ Contains reusable actions such as:
 - Login To Swag Labs  
 - Click Add To Cart  
 - Verify Product Added To Cart  
+- Verify Product Listing
+- Open Shopping Cart
+- Click Checkout
+- Enter Empty Checkout Information
+- Click Continue
+- Verify First Name Required Error
+- Verify Checkout Overview
+- Enter Checkout Information
+- Click Finish
+- Verify Order Confirmation
 
 **variables.robot**  
 
@@ -284,6 +304,10 @@ Contains shared variables such as:
 - ${INVALID_USER}  
 - ${INVALID_PASSWORD}
 - ${LOCKED_OUT_USER}  
+- ${EMPTY}
+- ${FIRST_NAME}
+- ${LAST_NAME}
+- ${POSTAL_CODE}
 
 Test cases use these keywords and variables to perform browser interactions and verify that the actual results match the expected results.
 
