@@ -6,10 +6,13 @@ playwright/.cache/
 results/
 
 # Robot Framework
-results/
 output.xml
 log.html
 report.html
+
+# Test results of both projects
+results/
+**/results/
 
 # Python
 __pycache__/
