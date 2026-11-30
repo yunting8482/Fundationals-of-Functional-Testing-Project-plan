@@ -10,6 +10,7 @@
     "test:login": "playwright test tests/login.spec.ts",
     "test:search": "playwright test tests/search.spec.ts",
     "test:checkout": "playwright test tests/checkout.spec.ts",
+    "test:cart": "playwright test tests/cart.spec.ts",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit"
   },

@@ -3,11 +3,16 @@ node_modules/
 test-results/
 playwright-report/
 playwright/.cache/
+results/
 
 # Robot Framework
 output.xml
 log.html
 report.html
+
+# Test results of both projects
+results/
+**/results/
 
 # Python
 __pycache__/

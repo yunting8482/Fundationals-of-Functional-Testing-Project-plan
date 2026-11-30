@@ -5,7 +5,7 @@
 - **Application Under Test:** https://www.saucedemo.com/
 - **Testing tool:** Robot Framework
 - **Browser automation library:** Browser Library (Playwright)
-- **Programming language:** Pythno / Robot Framework
+- **Programming language:** Python / Robot Framework
 - **Browser:** Chromium
 - **Project type:** End-to-end UI testing
 
@@ -13,8 +13,8 @@
 
 | Member name |	Responsibility |
 |---|---|
-| Yun-Ting | Playwright automation + README, test run Taru's work |
-| Taru | Robot Framework automation + README, test run Yun-Ting's work |
+| Yun-Ting | Playwright implementation and review of Robot Framework tests |
+| Taru | 	Robot Framework implementation and review of Playwright tests |
 
 ### Contribution Tracking
 
@@ -32,15 +32,22 @@ Do not share GitHub passwords or personal access tokens.
 ### 3.1 Test Objectives
 
 - Verify that valid users can log in successfully.
-- Verify that invalid credentials are rejected and error messages are displayed.
+- Verify that invalid credentials are rejected and appropriate error messages are displayed.
+- Verify that locked-out users cannot log in.
+- Verify that the product listing displays the expected products.
 - Verify that a product can be added to the shopping cart.
 - Verify that the shopping cart displays the correct product and quantity.
+- Verify that checkout validation prevents users from continuing when required information is missing.
+- Verify that users can complete the checkout process successfully.
 
 ### 3.2 Test Scope
 
 **In scope**
-- Login: valid credentials and invalid credentials.
+- Login: valid credentials, invalid credentials and locked-out users.
+- Product listing: verify that the expected products are displayed.
 - Shopping cart: adding products and verifying cart contents.
+- Checkout: validation of missing information.
+- Checkout: successful completion of the checkout process.
 
 **Out of scope**
 - Real payment processing (the website is a demo).
@@ -66,16 +73,17 @@ Do not share GitHub passwords or personal access tokens.
 - Browser automation: Browser Library (Playwright)
 - Browser: Chromium
 - Execution environment: Local computer / VS Code
-- Programming language: Robot Framework
+- Programming language: Python / Robot Framework
 
 ### 3.5 Test data
 
 | Scenario | Username | Password | Expected result |
 |---|---|---|---|
 | Standard user | `standard_user` | `secret_sauce` | Login succeeds |
-| Invalid username | `random_user` |	`secret_sauce` | Error is displayed |
-| Invalid password | `standard_user` | `abcd` | Error is displayed |
-|Invalid username and password |	`random_user` | abcd | Error is displayed |
+| Invalid username | `random_user` |	`secret_sauce` | Valid error is displayed |
+| Invalid password | `standard_user` | `abcd` | Valid error is displayed |
+| Invalid username and password |	`random_user` | abcd | Valid error is displayed |
+| Locked-out username and password |	`locked_out_user` | `secret_sauce` | Valid error is displayed |
 
 Shopping cart test data:
 - Product: Sauce Labs Backpack
@@ -96,7 +104,7 @@ These are public demo test credentials and sample test values, not real personal
 
 ### 3.7 Exit criteria
 
-- All planned tests have been executed.
+- All selected test cases have been executed.
 - Test results and any failures have been reviewed.
 - Failed tests have been investigated and documented.
 - The group has reviewed the Robot Framework execution report.
@@ -105,10 +113,10 @@ These are public demo test credentials and sample test values, not real personal
 ```text
 Fundationals-of-Functional-Testing-Project/
 │
-├── Playwright project/
+├── Playwright-project-updated/
 │   └── ...
 │
-├── robotframework-project/
+├── robot-framework-project/
 │   ├── tests/
 │   │   ├── login.robot
 │   │   └── productpage.robot
@@ -128,7 +136,7 @@ Fundationals-of-Functional-Testing-Project/
 ```
 
 File descriptions:
-- **tests/login.robot:** Contains login test cases, including succesful login and invalid credential scenarios.
+- **tests/login.robot:** Contains login test cases, including successful login and invalid credential scenarios.
 - **tests/productpage.robot:** Contains product and shopping cart test cases.
 - **resources/common_keywords.robot:** Contains reusable browser actions and verification keywords.
 - **resources/variables.robot:** Contains shared variables, including URL and test credentials.
@@ -164,10 +172,10 @@ git clone https://github.com/yunting8482/Fundationals-of-Functional-Testing-Proj
 Navigate to the Robot Framework project folder:
 
 ```bash
-cd Fundationals-of-Functional-Testing-Project/robotframework-project
+cd Fundationals-of-Functional-Testing-Project/robot-framework-project
 ```
 
-Alternatively, download the repository as a ZIP file from GitHub, extract it and open the robotframework-project folder in Visual Studio Code.
+Alternatively, download the repository as a ZIP file from GitHub, extract it and open the robot-framework-project folder in Visual Studio Code.
 
 ### 5.3 Create a Python virtual environment
 
@@ -186,6 +194,11 @@ python -m venv .venv
 python3 -m venv .venv
 source .venv/bin/activate
 ```
+### 5.4 Install project dependencies
+
+```bash
+pip install -r requirements.txt
+```
 
 ### 5.5 Initialise Browser Library
 
@@ -201,7 +214,7 @@ Chromium is used to execute the automated tests.
 
 ## 6. Execute the Test Suite
 
-Make sure you are inside the robotframework-project folder and that the Python virtual environment is activated before running the tests.
+Make sure you are inside the robot-framework-project folder and that the Python virtual environment is activated before running the tests.
 
 Run all tests:
 
@@ -244,10 +257,14 @@ The results folder is reused when tests are executed again. Previous results may
 | Test ID | Test scenario | Type | Expected result |
 |---|---|---|---|
 | TC-01	| Successful login | Positive | Products page is displayed |
+| TC-03 | Locked-out User Cannot Log In | Negative | Appropriate error message is displayed |
 | TC-04a | Invalid Login With Invalid Username | Negative | Appropriate error message is displayed |
 | TC-04b | Invalid Login With Invalid Password | Negative | Appropriate error message is displayed |
 | TC-04c | Invalid Login With Invalid Username And Invalid Password | Negative | Appropriate error message is displayed |
 | TC-10 | Add product to cart | Positive | Button changes to Remove and cart badge displays 1 |
+| TC-14 | Checkout with Missing Information | Negative | Appropriate error message is displayed |
+| TC-16 | Complete Checkout | Positive | Appropriate confirmation message is displayed |
+| TC-18 | Verify Product Listing | Positive | Exactly six product elements are displayed |
 
 The test IDs correspond to the original project test plan.
 
@@ -264,11 +281,23 @@ Contains reusable actions such as:
 - Enter Password  
 - Enter Invalid Username  
 - Enter Invalid Password  
+- Enter Locked-Out Username  
 - Click Login Button  
 - Verify Invalid Login Error 
+- Verify Locked-Out Error
 - Login To Swag Labs  
 - Click Add To Cart  
 - Verify Product Added To Cart  
+- Verify Product Listing
+- Open Shopping Cart
+- Click Checkout
+- Enter Empty Checkout Information
+- Click Continue
+- Verify First Name Required Error
+- Verify Checkout Overview
+- Enter Checkout Information
+- Click Finish
+- Verify Order Confirmation
 
 **variables.robot**  
 
@@ -278,7 +307,12 @@ Contains shared variables such as:
 - ${USERNAME}  
 - ${PASSWORD}  
 - ${INVALID_USER}  
-- ${INVALID_PASSWORD}  
+- ${INVALID_PASSWORD}
+- ${LOCKED_OUT_USER}  
+- ${EMPTY}
+- ${FIRST_NAME}
+- ${LAST_NAME}
+- ${POSTAL_CODE}
 
 Test cases use these keywords and variables to perform browser interactions and verify that the actual results match the expected results.
 

@@ -10,13 +10,10 @@
 
 ## 2. Group information
 
-Please complete this section with your real group details.
-
-| Member name | Student ID (if required by teacher) | Responsibility |
-|---|---|---|
-| Member 1 | Add details | Test cases / automation |
-| Member 2 | Add details | Page Objects / automation |
-| Member 3 | Add details | README / execution / review |
+| Member name |	Responsibility |
+|---|---|
+| Yun-Ting | Playwright implementation and review of Robot Framework tests |
+| Taru | 	Robot Framework implementation and review of Playwright tests |
 
 ### Contribution tracking
 
@@ -109,7 +106,8 @@ saucedemo-playwright-project/
 ├── tests/
 │   ├── login.spec.ts
 │   ├── search.spec.ts
-│   └── checkout.spec.ts
+│   ├── checkout.spec.ts
+│   └── cart.spec.ts
 ├── pages/
 │   ├── LoginPage.ts
 │   ├── SearchPage.ts
@@ -176,17 +174,18 @@ npm run report
 
 ## 7. Test case summary
 
-| Test ID | Test scenario | Type | Expected result |
-|---|---|---|---|
-| LOGIN-01 | Login with standard user | Positive | Products page is displayed |
-| LOGIN-02 | Login with locked-out user | Negative | Locked-out error is displayed |
-| LOGIN-03 | Login with incorrect credentials | Negative | Login error is displayed |
-| LOGIN-04 | Login with empty fields | Negative | Username-required error is displayed |
-| SEARCH-01 | Display product catalogue | Positive | Six products are displayed |
-| SEARCH-02 | Sort products A to Z | Positive | Product names are ascending |
-| SEARCH-03 | Sort products by price low to high | Positive | Prices are ascending |
-| CHECKOUT-01 | Complete purchase | Positive | Order confirmation is displayed |
-| CHECKOUT-02 | Continue with missing first name | Negative | Required-field error is displayed |
+| Test ID | Original Test ID  | Test scenario | Type | Expected result |
+|---|---|---|---|---|
+| LOGIN-01 | TC-01 | Login with standard user | Positive | Products page is displayed |
+| LOGIN-02 | TC-03 | Login with locked-out user | Negative | Locked-out error is displayed |
+| LOGIN-03 | TC-04 | Login with incorrect credentials | Negative | Login error is displayed |
+| LOGIN-04 | TC-05 | Login with empty fields | Negative | Username-required error is displayed |
+| CART-01 | TC-10 | Add product to shopping cart | Positive | Item is added to the shopping cart, and the cart badge displays 1 |
+| SEARCH-01 | TC-18 | Display product catalogue | Positive | Six products are displayed |
+| SEARCH-02 | Additional | Sort products A to Z | Positive | Product names are ascending |
+| SEARCH-03 | Additional | Sort products by price low to high | Positive | Prices are ascending |
+| CHECKOUT-01 | TC-16 | Complete purchase | Positive | Order confirmation is displayed |
+| CHECKOUT-02 | TC-14 | Continue with missing first name | Negative | Required-field error is displayed |
 
 ## 8. Page Object Model
 
@@ -199,4 +198,3 @@ npm run report
 - SauceDemo is a demo website. The checkout flow does not represent a real payment.
 - The `search.spec.ts` file tests product discovery through sorting because the site does not provide a text-search field.
 - Test results can change if the demo website changes. Review locators and expected text if a test fails.
-- This project is a starter template. The group should review the requirements, run the tests, and record actual results before submitting.
