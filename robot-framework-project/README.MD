@@ -5,7 +5,7 @@
 - **Application Under Test:** https://www.saucedemo.com/
 - **Testing tool:** Robot Framework
 - **Browser automation library:** Browser Library (Playwright)
-- **Programming language:** Robot Framework
+- **Programming language:** Pythno / Robot Framework
 - **Browser:** Chromium
 - **Project type:** End-to-end UI testing
 
@@ -72,10 +72,10 @@ Do not share GitHub passwords or personal access tokens.
 
 | Scenario | Username | Password | Expected result |
 |---|---|---|---|
-| Standard user | standard_user | secret_sauce | Login succeeds |
-| Invalid username | random_user |	secret_sauce | Error is displayed |
-| Invalid password | standard_user | abcd | Error is displayed |
-|Invalid username and password |	random_user | abcd | Error is displayed |
+| Standard user | `standard_user` | `secret_sauce` | Login succeeds |
+| Invalid username | `random_user` |	`secret_sauce` | Error is displayed |
+| Invalid password | `standard_user` | `abcd` | Error is displayed |
+|Invalid username and password |	`random_user` | abcd | Error is displayed |
 
 Shopping cart test data:
 - Product: Sauce Labs Backpack
@@ -103,95 +103,150 @@ These are public demo test credentials and sample test values, not real personal
 
 ## 4. Project Structure
 ```text
-robot-framework-project/
+Fundationals-of-Functional-Testing-Project/
 │
-├── tests/
-│   ├── login.robot
-│   └── productpage.robot
+├── Playwright project/
+│   └── ...
 │
-├── resources/
-│   ├── common_keywords.robot
-│   └── variables.robot
+├── robotframework-project/
+│   ├── tests/
+│   │   ├── login.robot
+│   │   └── productpage.robot
+│   │
+│   ├── resources/
+│   │   ├── common_keywords.robot
+│   │   └── variables.robot
+│   │
+│   ├── results/
+│   │
+|   ├── requirements.txt
+│   │
+│   └── README.md
 │
 ├── .gitignore
 └── README.md
 ```
 
 File descriptions:
-- login.robot: Contains login test cases.
-- productpage.robot: Contains product and shopping cart test cases.
-- common_keywords.robot: Contains reusable browser actions and verification keywords.
-- variables.robot: Contains shared variables, including URL and test credentials.
+- **tests/login.robot:** Contains login test cases, including succesful login and invalid credential scenarios.
+- **tests/productpage.robot:** Contains product and shopping cart test cases.
+- **resources/common_keywords.robot:** Contains reusable browser actions and verification keywords.
+- **resources/variables.robot:** Contains shared variables, including URL and test credentials.
+- **results/:** Directory where Robot Framework test execution reports and output files are saved.
+- **README.md:** Contains installation instructions, test execution commands and project documentation.
+
+The **.gitignore** file is located in the main repository folder and contains ignore rules for both projects.
 
 ## 5. Installation
 
-Requirements:
-Python 3.x
-pip
-Robot Framework
-Robot Framework Browser Library
-Node.js (required by Browser Library)
+### 5.1 Prerequisites
+The following software must be installed before running the tests:
 
-Open the project folder in VS Code and open the terminal.
+- **Python 3:** Required to install and run Robot Framework.
+- **Node.js (LTS):** Required by Browser Library.
+- **pip:** Python package installer (normally included with Python).
+- **Visual Studio Code:** Recommended for viewing and editing the project.
 
-Install Robot Framework:
+Download the software from the official websites:
+
+- Python: https://www.python.org/downloads/
+- Node.js: https://nodejs.org/
+- Visual Studio Code: https://code.visualstudio.com/
+
+### 5.2 Download the project
+
+Clone the GitHub repository:
 
 ```bash
-pip install robotframework
+git clone https://github.com/yunting8482/Fundationals-of-Functional-Testing-Project-plan.git
+```
 
+Navigate to the Robot Framework project folder:
 
-Install Browser Library:
+```bash
+cd Fundationals-of-Functional-Testing-Project/robotframework-project
+```
 
-bash
-pip install robotframework-browser
+Alternatively, download the repository as a ZIP file from GitHub, extract it and open the robotframework-project folder in Visual Studio Code.
 
+### 5.3 Create a Python virtual environment
 
-Initialize Browser Library:
+A virtual environment keeps the Robot Framework dependencies separate from other Python projects.
 
-bash
+**Windows (PowerShell):**
+
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**MacOS**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 5.5 Initialise Browser Library
+
+After installing the dependencies, initialise Browser Library:
+
+```bash
 rfbrowser init
 ```
 
-### 6. Execute the Test Suite
+This installs the required browser automation dependencies and browser binaries used by Browser Library.
+
+Chromium is used to execute the automated tests.
+
+## 6. Execute the Test Suite
+
+Make sure you are inside the robotframework-project folder and that the Python virtual environment is activated before running the tests.
 
 Run all tests:
 
 ```bash
-robot tests/
+robot --outputdir results tests/
 ```
 
 Run login tests only:
 
 ```bash
-robot tests/login.robot
+robot --outputdir results tests/login.robot
 ```
 
 Run product and shopping cart tests only:
 
 ```bash
-robot tests/productpage.robot
+robot --outputdir results tests/productpage.robot
 ```
 
 Run a specific test case:
 
 ```bash
-robot --test "TC-10 Add Product To Cart" tests/productpage.robot
+robot --outputdir results --test "TC-10 Add Product to Cart" tests/productpage.robot
 ```
 ### Test reports
 
 Robot Framework automatically generates the following files after execution:
 
-report.html: Summary of test execution.
-log.html: Detailed execution log, including keywords and error messages.
-output.xml: Machine-readable test execution results.
+- **report.html:** Summary of test execution.
+- **log.html:** Detailed execution log, including keywords and error messages.
+- **output.xml:** Machine-readable test execution results.
 
-Open log.html in a browser to inspect individual test cases, executed keywords, and error messages.
+All generated files are saved in the results/ folder.
+
+Open results/report.html to view the test summary or results/log.html to inspect individual test cases, executed keywords and error messages.
+
+The results folder is reused when tests are executed again. Previous results may be overwritten.
 
 ## 7. Test Case Summary
 | Test ID | Test scenario | Type | Expected result |
 |---|---|---|---|
 | TC-01	| Successful login | Positive | Products page is displayed |
-| TC-04 | Invalid login credentials | Negative | Appropriate error message is displayed |
+| TC-04a | Invalid Login With Invalid Username | Negative | Appropriate error message is displayed |
+| TC-04b | Invalid Login With Invalid Password | Negative | Appropriate error message is displayed |
+| TC-04c | Invalid Login With Invalid Username And Invalid Password | Negative | Appropriate error message is displayed |
 | TC-10 | Add product to cart | Positive | Button changes to Remove and cart badge displays 1 |
 
 The test IDs correspond to the original project test plan.
@@ -200,30 +255,32 @@ The test IDs correspond to the original project test plan.
 
 This project uses reusable Robot Framework keywords to organise browser interactions and reduce duplicated code.
 
-common_keywords.robot
+**common_keywords.robot**
 
 Contains reusable actions such as:
 
-Open Login Page
-Enter Username
-Enter Password
-Enter Invalid Username
-Enter Invalid Password
-Click Login Button
-Verify Invalid Login Error
-Login To Swag Labs
-Click Add To Cart
-Verify Product Added To Cart
-variables.robot
+- Open Login Page  
+- Enter Username  
+- Enter Password  
+- Enter Invalid Username  
+- Enter Invalid Password  
+- Click Login Button  
+- Verify Invalid Login Error 
+- Login To Swag Labs  
+- Click Add To Cart  
+- Verify Product Added To Cart  
+
+**variables.robot**  
 
 Contains shared variables such as:
 
-${BASE_URL}
-${USERNAME}
-${PASSWORD}
-${INVALID_USER}
-${INVALID_PASSWORD}
-Test cases call these keywords to perform actions and verify expected results.
+- ${BASE_URL}  
+- ${USERNAME}  
+- ${PASSWORD}  
+- ${INVALID_USER}  
+- ${INVALID_PASSWORD}  
+
+Test cases use these keywords and variables to perform browser interactions and verify that the actual results match the expected results.
 
 ## 9. Notes and Limitations
 - SauceDemo is a demonstration website. The checkout flow does not represent a real payment.
@@ -231,4 +288,4 @@ Test cases call these keywords to perform actions and verify expected results.
 - Robot Framework and Playwright Test are separate automation frameworks, even though they can both use Playwright browser automation.
 - Test results may change if the demo website changes. Review selectors and expected text if a test fails.
 - This project is developed as part of a group testing assignment.
-- The test suite should be expanded and reviewed as additional test scenarios are implemented.
+- The test suite may be expanded with additional test scenarios in the future.
