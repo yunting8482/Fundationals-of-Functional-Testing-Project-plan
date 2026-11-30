@@ -182,7 +182,7 @@ npm run report
 | SEARCH-01 | TC-18 | Display product catalogue | Positive | Six products are displayed |
 | SEARCH-02 | Additional | Sort products A to Z | Positive | Product names are ascending |
 | SEARCH-03 | Additional | Sort products by price low to high | Positive | Prices are ascending |
-| CHECKOUT-01 | TC-16 TC-10 | Complete purchase | Positive | Order confirmation is displayed |
+| CHECKOUT-01 | TC-10, TC-16 | Complete purchase | Positive | Order confirmation is displayed |
 | CHECKOUT-02 | TC-14 | Continue with missing first name | Negative | Required-field error is displayed |
 
 ## 8. Page Object Model
