@@ -111,7 +111,7 @@ These are public demo test credentials and sample test values, not real personal
 
 ## 4. Project Structure
 ```text
-Fundationals-of-Functional-Testing-Project/
+Fundationals-of-Functional-Testing-Project-plan/
 │
 ├── Playwright-project-updated/
 │   └── ...
@@ -172,7 +172,7 @@ git clone https://github.com/yunting8482/Fundationals-of-Functional-Testing-Proj
 Navigate to the Robot Framework project folder:
 
 ```bash
-cd Fundationals-of-Functional-Testing-Project/robot-framework-project
+cd Fundationals-of-Functional-Testing-Project-plan/robot-framework-project
 ```
 
 Alternatively, download the repository as a ZIP file from GitHub, extract it and open the robot-framework-project folder in Visual Studio Code.
